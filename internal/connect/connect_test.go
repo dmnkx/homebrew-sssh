@@ -7,15 +7,6 @@ import (
 	"testing"
 )
 
-func TestErrString(t *testing.T) {
-	if got := errString(nil); got != "" {
-		t.Fatalf("nil -> %q", got)
-	}
-	if got := errString(os.ErrNotExist); got == "" {
-		t.Fatal("expected message")
-	}
-}
-
 func TestSSHPathMissing(t *testing.T) {
 	t.Setenv("PATH", t.TempDir())
 	if _, err := SSHPath(); err == nil {

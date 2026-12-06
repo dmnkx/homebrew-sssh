@@ -7,7 +7,6 @@ import (
 	"github.com/spf13/cobra"
 
 	"sssh/internal/connect"
-	"sssh/internal/debuglog"
 	"sssh/internal/sshcfg"
 	"sssh/internal/tui"
 )
@@ -33,7 +32,6 @@ func NewRoot() *cobra.Command {
 				return connectAlias(f, args[0], opts.printCmd)
 			}
 			hosts := f.SelectableHosts()
-			debuglog.Log("H3", "cli/root.go:root", "tui start", map[string]any{"hostCount": len(hosts), "config": f.Path})
 			h, err := tui.Run(hosts)
 			if err != nil {
 				return err
@@ -63,8 +61,7 @@ func load(configPath string) (*sshcfg.File, error) {
 }
 
 func connectAlias(f *sshcfg.File, alias string, printOnly bool) error {
-	h, ok := f.Find(alias)
-	debuglog.Log("H4", "cli/root.go:connectAlias", "lookup", map[string]any{"alias": alias, "ok": ok, "hostName": h.HostName, "user": h.User})
+	_, ok := f.Find(alias)
 	if !ok {
 		return fmt.Errorf("unknown host: %s", alias)
 	}
